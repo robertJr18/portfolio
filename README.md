@@ -2,7 +2,7 @@
 
 Personal portfolio built with React, TypeScript, Vite, and Tailwind CSS.
 
-Live: _link coming soon_
+**Live:** [robertgonzalez.lat](https://www.robertgonzalez.lat)
 
 ## Stack
 
