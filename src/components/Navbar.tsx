@@ -11,6 +11,7 @@ const Navbar = () => {
   const { lang, setLang, t } = useLanguage();
 
   const navLinks = [
+    { label: t.navExperience, href: "#experience" },
     { label: t.navProjects, href: "#projects" },
     { label: t.navStack, href: "#stack" },
     { label: t.navAbout, href: "#about" },

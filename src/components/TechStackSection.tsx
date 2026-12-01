@@ -5,10 +5,10 @@ const TechStackSection = () => {
   const { t } = useLanguage();
 
   const stackGroups = [
-    { title: t.stackBackend, items: ["Java", "Spring Boot", "Spring Security", "JWT", "Python", "FastAPI"] },
-    { title: t.stackDatabases, items: ["PostgreSQL", "SQL Server", "Supabase", "SQLAlchemy"] },
+    { title: t.stackBackend, items: ["Java", "Spring Boot", "Spring Security", "JWT", "Python", "FastAPI", "Flask", "Django"] },
+    { title: t.stackDatabases, items: ["PostgreSQL", "SQL Server", "SQLite", "Supabase", "SQLAlchemy"] },
     { title: t.stackTools, items: ["Git", "GitHub", "Docker", "Google Cloud"] },
-    { title: t.stackFrontend, items: ["React", "TypeScript", "JavaScript"] },
+    { title: t.stackFrontend, items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS"] },
   ];
 
   return (

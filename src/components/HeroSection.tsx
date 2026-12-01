@@ -78,15 +78,23 @@ const HeroSection = () => {
           transition={{ duration: 0.7, delay: 0.2 }}
           className="flex-shrink-0"
         >
-          <div
-            className="w-52 h-52 md:w-72 md:h-72 rounded-full border-2 border-primary/40 overflow-hidden animate-float"
-            style={{ boxShadow: "0 0 48px hsl(187 100% 42% / 0.2)" }}
-          >
-            <img
-              src="/profile.jpg"
-              alt="Robert González"
-              className="w-full h-full object-cover"
+          <div className="relative animate-float">
+            <div
+              aria-hidden
+              className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-primary/40 via-primary/5 to-transparent blur-2xl"
             />
+            <div
+              className="relative w-56 h-[17.5rem] md:w-72 md:h-[22.5rem] rounded-[1.75rem] p-[2px] bg-gradient-to-br from-primary/70 via-primary/20 to-primary/50"
+              style={{ boxShadow: "0 0 48px hsl(187 100% 42% / 0.2)" }}
+            >
+              <img
+                src="/profile.jpg"
+                alt="Robert González"
+                width={800}
+                height={1000}
+                className="w-full h-full object-cover object-top rounded-[calc(1.75rem-2px)]"
+              />
+            </div>
           </div>
         </motion.div>
       </div>
