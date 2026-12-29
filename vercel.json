@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/solicitar", "destination": "/index.html" },
+    { "source": "/portafolio", "destination": "/portafolio/index.html" },
+    { "source": "/panel", "destination": "/index.html" }
+  ]
+}
