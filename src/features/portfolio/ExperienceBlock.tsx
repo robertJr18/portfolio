@@ -11,6 +11,7 @@ export const ExperienceBlock = () => {
         <h2 className="display text-3xl md:text-4xl">{x.title}</h2>
         <p className="mt-6 text-xl font-semibold">{x.role}</p>
         <p className="mt-1 text-lg text-muted-foreground">{x.org}</p>
+        <p className="mt-1 text-lg text-muted-foreground">{x.dates}</p>
         <ul className="mt-8 border-t border-border">
           {jobs.map((job) => {
             const copy = x.items[job.id];
