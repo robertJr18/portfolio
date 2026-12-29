@@ -154,7 +154,7 @@ export const en: Dictionary = {
     ] as { topic: string; cells: [level: number, text: string][] }[],
   },
   experience: {
-    title: ["One year building", "software people", "use every day"],
+    title: ["Building software", "people use", "every day"],
     cta: "Unlock mine",
     unlock: "I want one like this",
     showcase: {
@@ -171,7 +171,7 @@ export const en: Dictionary = {
   about: {
     title: "Hi, I'm Robert",
     text: [
-      "I'm 20, I'm a software developer and I study Systems Engineering in Santa Marta, Colombia.",
+      "I'm 20, I'm a software developer and I live in Santa Marta, Colombia.",
       "I build websites, custom systems and automations for people, businesses and companies. I work on the whole process, from design and development to publishing and any adjustments needed afterwards.",
       "I have worked on web development, on client websites and on team software projects, such as tourism, transport and logistics platforms. What I enjoy most is the backend.",
       "I'm organized, I communicate clearly and I like taking care of the details. If you have an idea or a project in mind, write to me and let's talk it over.",
