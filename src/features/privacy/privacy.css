@@ -1,0 +1,22 @@
+/* Letra de documento, ya instalada en los equipos. Georgia no: su cero parece una "o" en el correo. */
+.policy, .policy-title { font-family: Cambria, "Times New Roman", serif; color: #1a1a1a; }
+.policy-title { @apply text-2xl font-bold leading-tight sm:text-3xl; letter-spacing: 0; }
+.policy { @apply text-[1.0625rem] leading-[1.7]; overflow-wrap: break-word; }
+.policy-date { color: #55605a; }
+.policy h3 { @apply mb-2 mt-8 text-lg font-bold leading-snug; font-family: inherit; letter-spacing: 0; }
+.policy p + p, .policy ul + p { @apply mt-3; }
+.policy ul { @apply mt-3 list-disc space-y-1.5 pl-6; }
+
+.policy-dialog {
+  @apply fixed inset-x-3 top-1/2 z-50 mx-auto flex max-h-[88svh] max-w-3xl -translate-y-1/2 flex-col overflow-hidden rounded-2xl bg-white text-ink;
+}
+
+@media print {
+  @page { size: letter; margin: 2.2cm 2.4cm; }
+  .no-print { display: none !important; }
+  .policy-page { padding: 0 !important; max-width: none !important; }
+  .policy-title { font-size: 18pt; }
+  .policy { font-size: 11pt; line-height: 1.5; }
+  .policy h3 { font-size: 12.5pt; margin-top: 16pt; break-after: avoid; }
+  .policy li, .policy p { break-inside: avoid; }
+}
