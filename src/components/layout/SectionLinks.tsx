@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { SectionLink } from "./SectionLink";
 import { sectionIds, type SectionId } from "./navigation";
 
 const links = sectionIds.filter((id) => id !== "contact");
@@ -28,14 +29,14 @@ export const SectionLinks = ({ active }: { active: SectionId | null }) => {
         style={{ width: pill.width, transform: `translateX(${pill.left}px)`, opacity: visible ? 1 : 0 }}
       />
       {links.map((id) => (
-        <a
+        <SectionLink
           key={id}
-          href={`#${id}`}
+          to={id}
           aria-current={active === id ? "location" : undefined}
           className="section-link relative rounded-full px-4 py-2.5 font-semibold leading-tight transition-colors"
         >
           {t.nav[id]}
-        </a>
+        </SectionLink>
       ))}
     </nav>
   );

@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { SectionLink } from "./SectionLink";
 import { sectionIds, type SectionId } from "./navigation";
 
 /** Alto de cada punto; el de la sección activa crece hasta mostrar su nombre. */
@@ -29,9 +30,9 @@ export const SectionRail = ({ active, hidden }: { active: SectionId | null; hidd
     <nav ref={ref} aria-label={t.nav.sections} className="rail glass" data-visible={visible} data-dark={active === "experience" || active === "contact"}>
       <span aria-hidden className="rail-pill" style={{ height: size, transform: `translateY(${index * DOT}px)` }} />
       {sectionIds.map((id) => (
-        <a key={id} href={`#${id}`} aria-label={t.nav[id]} aria-current={active === id ? "location" : undefined} style={{ height: active === id ? size : DOT }}>
+        <SectionLink key={id} to={id} aria-label={t.nav[id]} aria-current={active === id ? "location" : undefined} style={{ height: active === id ? size : DOT }}>
           <span className="rail-label">{t.nav[id]}</span>
-        </a>
+        </SectionLink>
       ))}
     </nav>
   );

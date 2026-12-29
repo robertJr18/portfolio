@@ -1,5 +1,6 @@
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { SectionLink } from "@/components/layout/SectionLink";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { AboutSection } from "@/features/about/AboutSection";
 import { ClientsBar } from "@/features/clients/ClientsBar";
@@ -15,7 +16,7 @@ const Index = () => {
 
   return (
     <>
-      <a href="#main" className="skip-link">{t.nav.skip}</a>
+      <SectionLink to="main" className="skip-link">{t.nav.skip}</SectionLink>
       <Navbar />
       <main id="main">
         <HeroSection />

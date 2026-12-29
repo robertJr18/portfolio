@@ -5,6 +5,7 @@ import { BrandMark } from "@/components/common/BrandMark";
 import { profile } from "@/content/profile";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useActiveSection } from "@/hooks/use-active-section";
+import { SectionLink } from "./SectionLink";
 import { SectionLinks } from "./SectionLinks";
 import { SectionRail } from "./SectionRail";
 import { sectionIds } from "./navigation";
@@ -44,10 +45,10 @@ export const Navbar = () => {
     <>
       <header className={`topbar fixed inset-x-0 top-0 z-50 ${open ? "bg-white" : ""}`} data-glass={scrolled && !open} data-dark={dark && !open}>
         <div className="wrap flex h-[4.5rem] items-center justify-between gap-4">
-          <a href="#top" aria-label={`${profile.name}. ${t.nav.home}`} className="flex items-center gap-3">
+          <SectionLink to="top" aria-label={`${profile.name}. ${t.nav.home}`} className="flex items-center gap-3">
             <BrandMark className="h-9 w-11" />
             <span className="display hidden text-lg sm:inline">{profile.name}</span>
-          </a>
+          </SectionLink>
 
           <SectionLinks active={active} />
 
@@ -65,9 +66,9 @@ export const Navbar = () => {
         {open && (
           <nav id="mobile-menu" className="wrap flex flex-col pb-6 lg:hidden">
             {sectionIds.map((id) => (
-              <a key={id} href={`#${id}`} onClick={() => setOpen(false)} aria-current={active === id ? "location" : undefined} className="display border-t border-border py-4 text-2xl aria-[current]:text-emerald">
+              <SectionLink key={id} to={id} onClick={() => setOpen(false)} aria-current={active === id ? "location" : undefined} className="display border-t border-border py-4 text-left text-2xl aria-[current]:text-emerald">
                 {t.nav[id]}
-              </a>
+              </SectionLink>
             ))}
           </nav>
         )}
