@@ -89,6 +89,9 @@ export const es = {
     topic: "Aspecto",
     levels: ["Punto débil", "Bien", "Destaca"],
     options: ["Conmigo", "Una agencia", "Una plantilla que montas tú"],
+    // Las mismas opciones, para la tabla del celular
+    short: ["Conmigo", "Agencia", "Plantilla"],
+    hint: "Toca una fila para ver el detalle.",
     // Cada celda: nivel (2 destaca, 1 bien, 0 punto débil) y texto
     rows: [
       {
@@ -160,16 +163,17 @@ export const es = {
       institution: "Sitio web profesional",
     },
     hiring: "¿Buscas a alguien para tu equipo?",
-    portfolio: "Ver mi portafolio",
+    portfolio: "Ver mi portfolio",
     stackTitle: "Con qué trabajo",
     stack: { backend: "Backend", frontend: "Frontend", data: "Bases de datos", tools: "Herramientas" },
   },
   about: {
     title: "Hola, soy Robert",
     text: [
-      "Tengo 20 años, soy de Colombia y me apasiona el desarrollo de software.",
-      "Me gusta tomar un problema enredado y convertirlo en algo sencillo de usar. Lo que más disfruto es el backend, esa parte que nadie ve y que hace que todo lo demás funcione.",
-      "Mi misión es entregarte un producto con el que te sientas satisfecho, y que uses con gusto todos los días.",
+      "Tengo 20 años, soy desarrollador de software y estudio Ingeniería de Sistemas en Santa Marta, Colombia.",
+      "Hago páginas web, sistemas a la medida y automatizaciones para personas, negocios y empresas. Trabajo en todo el proceso, desde el diseño y el desarrollo hasta la publicación y los ajustes que hagan falta después.",
+      "He trabajado en desarrollo web, en páginas para clientes y en proyectos de software en equipo, como plataformas de turismo, transporte y logística. Lo que más disfruto es el backend.",
+      "Soy organizado, me comunico con claridad y me gusta cuidar los detalles. Si tienes una idea o un proyecto en mente, escríbeme y lo conversamos.",
     ],
     alt: "Robert González con camisa blanca y brazos cruzados",
   },
@@ -195,7 +199,6 @@ export const es = {
     title: "Cuéntame qué necesitas",
     intro: "Son cuatro preguntas y toma menos de un minuto.",
     chat: "Prefiero escribirte por WhatsApp",
-    hiring: "Busco a alguien para mi equipo",
     several: "Puedes elegir varias.",
     next: "Continuar",
     back: "Pregunta anterior",
@@ -249,17 +252,25 @@ export const es = {
       optional: "(opcional)",
       nameError: "Escribe tu nombre.",
       emailError: "Escribe un correo válido.",
+      emailOwn: "Ese correo es el mío. Escribe el tuyo para poder responderte.",
       whatsappError: "Escribe un número válido o déjalo vacío.",
       send: "Enviar solicitud",
       sending: "Enviando…",
-      privacy: "Uso tus datos solo para responderte.",
+      country: "País",
+      countrySearch: "Buscar país o indicativo",
+      countryEmpty: "No encontré ese país",
+      accept: "Autorizo el tratamiento de mis datos personales",
+      policy: "Ver la política",
+      acceptError: "Marca la casilla para poder enviar tu solicitud.",
+      accepted: "Autorizó la política de datos del",
     },
     done: {
-      sent: { title: "Recibido, gracias", text: "Ya tengo tu solicitud. La reviso y te respondo al contacto que dejaste." },
+      sent: { title: "Listo, gracias por confiar en mí", text: "Mi equipo revisará tu solicitud y muy pronto me pondré en contacto contigo." },
       manual: { title: "Tu solicitud está lista", text: "Solo falta enviarla. Elige por dónde y el texto va incluido." },
       failed: { title: "No se pudo enviar", text: "Falló la conexión, pero tus respuestas siguen aquí. Envíalas por donde prefieras." },
     },
   },
+  privacy: { download: "Descargar en PDF", close: "Cerrar" },
   portfolio: {
     role: "Desarrollador full stack con enfoque en backend",
     intro: [
@@ -271,8 +282,9 @@ export const es = {
     code: "Ver código",
     experience: {
       title: "Experiencia",
-      role: "Desarrollador de software",
-      org: "Ayudantía en el CITS, Universidad del Magdalena. 2026",
+      role: "Ayudante de Investigación · Desarrollo web",
+      org: "CITS, Universidad del Magdalena",
+      dates: "Abril a junio de 2026 y 22 de octubre a 20 de diciembre de 2026",
       items: {
         registry: {
           name: "Sistema de registro de proyectos",
@@ -342,7 +354,7 @@ export const es = {
     },
     close: "¿Podemos hablar?",
   },
-  footer: { closing: "¿Hablamos de lo que necesitas?", explore: "Explorar", networks: "Enlaces", portfolio: "Portafolio para empleo", top: "Volver arriba", place: "Hecho en Colombia" },
+  footer: { closing: "¿Hablamos de lo que necesitas?", explore: "Explorar", networks: "Enlaces", portfolio: "Portfolio para empleo", privacy: "Política de datos", top: "Volver arriba", place: "Hecho en Colombia" },
   notFound: { title: "Esta página no existe", back: "Volver al inicio" },
 };
 

@@ -91,6 +91,8 @@ export const en: Dictionary = {
     topic: "Topic",
     levels: ["Weak point", "Good", "Stands out"],
     options: ["With me", "An agency", "A template you set up"],
+    short: ["With me", "Agency", "Template"],
+    hint: "Tap a row to see the details.",
     // Cada celda: nivel (2 destaca, 1 bien, 0 punto débil) y texto
     rows: [
       {
@@ -169,9 +171,10 @@ export const en: Dictionary = {
   about: {
     title: "Hi, I'm Robert",
     text: [
-      "I'm 20, I'm from Colombia and I'm passionate about software development.",
-      "I like taking a tangled problem and turning it into something simple to use. What I enjoy most is the backend, the part nobody sees that makes everything else work.",
-      "My mission is to deliver a product you're satisfied with, and that you enjoy using every day.",
+      "I'm 20, I'm a software developer and I study Systems Engineering in Santa Marta, Colombia.",
+      "I build websites, custom systems and automations for people, businesses and companies. I work on the whole process, from design and development to publishing and any adjustments needed afterwards.",
+      "I have worked on web development, on client websites and on team software projects, such as tourism, transport and logistics platforms. What I enjoy most is the backend.",
+      "I'm organized, I communicate clearly and I like taking care of the details. If you have an idea or a project in mind, write to me and let's talk it over.",
     ],
     alt: "Robert González in a white shirt with arms crossed",
   },
@@ -197,7 +200,6 @@ export const en: Dictionary = {
     title: "Tell me what you need",
     intro: "Four questions, less than a minute.",
     chat: "I'd rather message you on WhatsApp",
-    hiring: "I'm looking for someone for my team",
     several: "You can choose more than one.",
     next: "Continue",
     back: "Previous question",
@@ -250,17 +252,25 @@ export const en: Dictionary = {
       optional: "(optional)",
       nameError: "Enter your name.",
       emailError: "Enter a valid email.",
+      emailOwn: "That email is mine. Enter yours so I can reply to you.",
       whatsappError: "Enter a valid number or leave it empty.",
       send: "Send request",
       sending: "Sending…",
-      privacy: "I only use your details to reply to you.",
+      country: "Country",
+      countrySearch: "Search country or code",
+      countryEmpty: "I couldn't find that country",
+      accept: "I authorize the processing of my personal data",
+      policy: "View the policy",
+      acceptError: "Tick the box so you can send your request.",
+      accepted: "Accepted the data policy of",
     },
     done: {
-      sent: { title: "Got it, thank you", text: "I have your request. I'll review it and reply to the contact you left." },
+      sent: { title: "All set, thank you for trusting me", text: "My team will review your request and I'll get in touch with you very soon." },
       manual: { title: "Your request is ready", text: "All that's left is sending it. Choose how, and the text is included." },
       failed: { title: "It couldn't be sent", text: "The connection failed, but your answers are still here. Send them whichever way you prefer." },
     },
   },
+  privacy: { download: "Download as PDF", close: "Close" },
   portfolio: {
     role: "Full stack developer focused on backend",
     intro: [
@@ -272,8 +282,9 @@ export const en: Dictionary = {
     code: "View code",
     experience: {
       title: "Experience",
-      role: "Software developer",
-      org: "Student assistantship at the CITS, Universidad del Magdalena. 2026",
+      role: "Research Assistant · Web development",
+      org: "CITS, Universidad del Magdalena",
+      dates: "April to June 2026, and October 22 to December 20, 2026",
       items: {
         registry: {
           name: "Project registration system",
@@ -343,6 +354,6 @@ export const en: Dictionary = {
     },
     close: "Can we talk?",
   },
-  footer: { closing: "Shall we talk about what you need?", explore: "Explore", networks: "Links", portfolio: "Portfolio for employers", top: "Back to top", place: "Made in Colombia" },
+  footer: { closing: "Shall we talk about what you need?", explore: "Explore", networks: "Links", portfolio: "Portfolio for employers", top: "Back to top", place: "Made in Colombia", privacy: "Data policy" },
   notFound: { title: "This page doesn't exist", back: "Back to home" },
 };
