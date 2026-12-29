@@ -4,6 +4,7 @@ import { CopyEmail } from "@/components/common/CopyEmail";
 import { profile } from "@/content/profile";
 import { serviceIds } from "@/content/services";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { SectionLink } from "./SectionLink";
 import { sectionIds } from "./navigation";
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -28,7 +29,7 @@ export const Footer = () => {
             <h2 className="font-bold">{f.explore}</h2>
             <ul className="mt-3">
               {sectionIds.map((id) => (
-                <li key={id}><a href={`#${id}`} className="footer-link">{t.nav[id]}</a></li>
+                <li key={id}><SectionLink to={id} className="footer-link">{t.nav[id]}</SectionLink></li>
               ))}
             </ul>
           </nav>
@@ -45,16 +46,17 @@ export const Footer = () => {
           <div>
             <h2 className="font-bold">{f.networks}</h2>
             <ul className="mt-3">
-              <li><Link to="/portafolio" className="footer-link">{f.portfolio}</Link></li>
+              <li><Link to="/portfolio" className="footer-link">{f.portfolio}</Link></li>
               <li><a href={profile.linkedin} {...external} className="footer-link">LinkedIn</a></li>
               <li><a href={profile.github} {...external} className="footer-link">GitHub</a></li>
+              <li><Link to="/privacidad" className="footer-link">{f.privacy}</Link></li>
             </ul>
           </div>
         </div>
 
         <div className="mt-14 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-border pt-5 text-muted-foreground">
           <p>© {new Date().getFullYear()} {profile.name}. {f.place}</p>
-          <a href="#top" className="footer-link inline-flex items-center gap-2">{f.top}<ArrowUp aria-hidden className="h-4 w-4" /></a>
+          <SectionLink to="top" className="footer-link inline-flex items-center gap-2">{f.top}<ArrowUp aria-hidden className="h-4 w-4" /></SectionLink>
         </div>
       </div>
       <p aria-hidden className="footer-name display">Robert González</p>

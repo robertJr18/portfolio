@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import { fullPhone } from "@/lib/request";
 import App from "./App";
 
 beforeEach(() => {
@@ -23,10 +24,13 @@ it("lleva a la encuesta lo pedido en servicios y arma el resumen", () => {
   fireEvent.change(screen.getByLabelText("WhatsApp (opcional)"), { target: { value: "12" } });
   tap("Enviar solicitud");
   expect(screen.getByText("Escribe un número válido o déjalo vacío.")).toBeInTheDocument();
-  fireEvent.change(screen.getByLabelText("WhatsApp (opcional)"), { target: { value: "" } });
+  fireEvent.change(screen.getByLabelText("WhatsApp (opcional)"), { target: { value: "300 123 4567" } });
+  tap("Enviar solicitud");
+  expect(screen.getByText("Marca la casilla para poder enviar tu solicitud.")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("checkbox"));
   tap("Enviar solicitud");
   expect(screen.getByRole("heading", { name: "Tu solicitud está lista" })).toBeInTheDocument();
-  expect(screen.getByText(/Hoy la lleva en: En Excel o Google Sheets/)).toHaveTextContent("Tu nombre: Ana");
+  expect(screen.getByText(/Hoy la lleva en: En Excel o Google Sheets/)).toHaveTextContent(/Tu nombre: Ana.*WhatsApp: \+57 300 123 4567.*Autorizó la política de datos del: 2026/);
 });
 
 it("conserva las respuestas al recargar y no deja saltarse preguntas", () => {
@@ -51,8 +55,8 @@ it("cambia de idioma y lo recuerda", () => {
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("What do you want to build?");
 });
 
-it("el portafolio ofrece el CV y no enlaza a los servicios", () => {
-  window.history.pushState({}, "", "/portafolio");
+it("el portfolio ofrece el CV y no enlaza a los servicios", () => {
+  window.history.pushState({}, "", "/portfolio");
   const { container } = render(<App />);
   expect(screen.getAllByRole("link", { name: /Pedir mi CV|Descargar CV/ }).length).toBeGreaterThan(1);
   expect(container.querySelectorAll('a[href="/"], a[href^="/solicitar"], a[href^="/#"]')).toHaveLength(0);
@@ -104,7 +108,27 @@ it("el botón deslizante también funciona con un clic", () => {
   vi.useFakeTimers();
   render(<App />);
   fireEvent.click(screen.getByRole("link", { name: "Cuéntame tu proyecto" }));
-  act(() => vi.advanceTimersByTime(400));
+  act(() => vi.advanceTimersByTime(500));
   expect(window.location.pathname).toBe("/solicitar");
   vi.useRealTimers();
+});
+
+it("los enlaces a secciones bajan sin cambiar la dirección", () => {
+  const scroll = vi.fn();
+  Element.prototype.scrollIntoView = scroll;
+  render(<App />);
+  fireEvent.click(screen.getAllByRole("button", { name: "Sobre mí" })[0]);
+  expect(scroll.mock.contexts[0]).toHaveAttribute("id", "about");
+  expect(document.activeElement).toHaveAttribute("id", "about");
+  expect(window.location.href).toMatch(/\/$/);
+});
+
+it.each([
+  ["300 123 4567", "CO", "+57 300 123 4567"],
+  ["57 300 123 4567", "CO", "+573001234567"],
+  ["+34 600 111 222", "CO", "+34 600 111 222"],
+  ["55 1234 5678", "MX", "+52 55 1234 5678"],
+  ["", "CO", ""],
+] as const)("el número %s de %s queda como %s", (whatsapp, country, expected) => {
+  expect(fullPhone({ name: "", email: "", details: "", accepted: false, country, whatsapp })).toBe(expected);
 });

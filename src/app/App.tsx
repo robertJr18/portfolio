@@ -7,8 +7,9 @@ import NotFound from "@/pages/NotFound";
 import Portfolio from "@/pages/Portfolio";
 import Request from "@/pages/Request";
 
-/** Aparte: quien visita la web no descarga el panel. */
+/** Aparte: quien visita la web no descarga estas páginas. */
 const Panel = lazy(() => import("@/pages/Panel"));
+const Privacy = lazy(() => import("@/pages/Privacy"));
 
 const App = () => (
   <LanguageProvider>
@@ -16,8 +17,9 @@ const App = () => (
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/solicitar" element={<Request />} />
-        <Route path="/portafolio" element={<Portfolio />} />
+        <Route path="/portfolio" element={<Portfolio />} />
         <Route path="/panel" element={<Suspense fallback={null}><Panel /></Suspense>} />
+        <Route path="/privacidad" element={<Suspense fallback={null}><Privacy /></Suspense>} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       {/* Después de las rutas: necesita la página ya medida */}

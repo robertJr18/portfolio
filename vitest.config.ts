@@ -5,6 +5,8 @@ import path from "path";
 export default defineConfig({
   plugins: [react()],
   test: {
+    // Sin conexión: las pruebas nunca deben escribir en la base real
+    env: { VITE_SUPABASE_URL: "", VITE_SUPABASE_KEY: "" },
     environment: "jsdom",
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
