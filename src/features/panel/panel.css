@@ -1,0 +1,3 @@
+.panel-input { @apply mt-2 block min-h-12 w-full rounded-lg border-2 border-input bg-white px-4 text-base font-normal text-ink focus:border-ink focus:outline-none; }
+.panel-row { @apply block w-full rounded-lg px-3 py-3.5 text-left hover:bg-secondary; }
+.panel-row[aria-current] { @apply bg-ink text-white; }
