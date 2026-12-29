@@ -1,0 +1,68 @@
+.slide {
+  --x: 0px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.75rem;
+  padding: 0 1.25rem 0 68px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #0a0f0c;
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: grab;
+  user-select: none;
+  -webkit-touch-callout: none;
+  /* En vertical la página se sigue desplazando con normalidad */
+  touch-action: pan-y;
+}
+.slide:active { cursor: grabbing; }
+.slide:focus-visible { outline-color: #00513a; }
+
+.slide-fill {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 68px;
+  background: #f5be32;
+  color: #0a0f0c;
+  clip-path: inset(8px calc(100% - 52px - var(--x)) 8px 8px round 999px);
+}
+/* Opaca, para que la etiqueta pase por debajo de la perilla */
+.slide-knob {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: #f5be32;
+  color: #0a0f0c;
+  transform: translateX(var(--x));
+}
+/* Rayitas de agarre: se arrastra, no se pulsa */
+.slide-knob i { width: 3px; height: 16px; border-radius: 999px; background: currentColor; }
+.slide-fill, .slide-knob { transition: clip-path 0.32s cubic-bezier(0.3, 0, 0.2, 1), transform 0.32s cubic-bezier(0.3, 0, 0.2, 1); }
+.slide[data-drag] .slide-fill, .slide[data-drag] .slide-knob { transition: none; }
+/* Con el ratón encima, la perilla se asoma para invitar a deslizarla */
+@media (hover: hover) { .slide:hover { --x: 10px; } }
+
+.slide-hint { display: flex; }
+.slide-hint svg { width: 14px; height: 14px; margin-left: -5px; opacity: 0.25; animation: slide-hint 1.8s infinite; }
+.slide-hint svg:nth-child(2) { animation-delay: 0.18s; }
+.slide-hint svg:nth-child(3) { animation-delay: 0.36s; }
+@keyframes slide-hint { 25% { opacity: 1; } 60% { opacity: 0.25; } }
+
+@media (max-width: 359px) { .slide { font-size: 1rem; } .slide-hint { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .slide-fill, .slide-knob { transition: none; }
+  .slide-hint svg { animation: none; opacity: 0.7; }
+}
