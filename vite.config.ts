@@ -9,8 +9,9 @@ export default defineConfig({
   },
   // Solo la portada: sin esto Vite analiza cualquier HTML de la carpeta
   optimizeDeps: { entries: ["index.html"] },
-  // portfolio/index.html solo cambia los metadatos: la vista previa al compartir es otra
-  build: { rollupOptions: { input: ["index.html", "portfolio/index.html"] } },
+  // Los tres abren la misma app. portfolio/ cambia la vista previa al compartir, y 404.html es la
+  // que entrega Vercel cuando la dirección no existe.
+  build: { rollupOptions: { input: ["index.html", "portfolio/index.html", "404.html"] } },
   plugins: [react()],
   resolve: {
     alias: {
