@@ -153,7 +153,7 @@ export const es = {
     ] as { topic: string; cells: [level: number, text: string][] }[],
   },
   experience: {
-    title: ["Un año creando", "software que se", "usa a diario"],
+    title: ["Creando software", "que se usa", "a diario"],
     cta: "Desbloquear el mío",
     unlock: "Quiero uno así",
     showcase: {
@@ -170,7 +170,7 @@ export const es = {
   about: {
     title: "Hola, soy Robert",
     text: [
-      "Tengo 20 años, soy desarrollador de software y estudio Ingeniería de Sistemas en Santa Marta, Colombia.",
+      "Tengo 20 años, soy desarrollador de software y vivo en Santa Marta, Colombia.",
       "Hago páginas web, sistemas a la medida y automatizaciones para personas, negocios y empresas. Trabajo en todo el proceso, desde el diseño y el desarrollo hasta la publicación y los ajustes que hagan falta después.",
       "He trabajado en desarrollo web, en páginas para clientes y en proyectos de software en equipo, como plataformas de turismo, transporte y logística. Lo que más disfruto es el backend.",
       "Soy organizado, me comunico con claridad y me gusta cuidar los detalles. Si tienes una idea o un proyecto en mente, escríbeme y lo conversamos.",
