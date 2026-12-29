@@ -12,11 +12,3 @@
 .showcase:hover .showcase-lock svg, .showcase:focus-visible .showcase-lock svg { opacity: 0; }
 .showcase:hover .showcase-lock svg + svg, .showcase:focus-visible .showcase-lock svg + svg { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .showcase img, .showcase::after { transition: none; } }
-
-/* Tecnologías */
-.stack-tab { @apply min-h-11 rounded-full px-5 font-semibold transition-colors; }
-.stack-tab:hover { @apply bg-white/20; }
-.stack-tab[aria-pressed="true"] { @apply bg-white text-ink; background-image: none; }
-.stack-words { @apply mt-8 flex flex-wrap gap-x-[0.7em] gap-y-[0.18em]; font-size: clamp(1.6rem, 4.3vw, 3.5rem); line-height: 1.12; }
-.stack-words li { transition: opacity 0.25s; }
-.stack-words li[data-off="true"] { opacity: 0.22; }

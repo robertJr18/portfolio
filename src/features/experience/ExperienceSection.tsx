@@ -15,14 +15,11 @@ export const ExperienceSection = () => {
         <FitLines lines={x.title} />
         <div className="mt-14 md:mt-20"><Showcase /></div>
         <Link to="/solicitar" className="btn btn-gold mt-9">{x.cta}</Link>
-
-        <div className="mt-20 md:mt-28">
-          <StackList />
-          <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <p>{x.hiring}</p>
-            <Link to="/portafolio" className="btn btn-glass-dark">{x.portfolio}</Link>
-          </div>
-        </div>
+      </div>
+      <StackList />
+      <div className="wrap flex flex-wrap items-center gap-x-6 gap-y-4">
+        <p>{x.hiring}</p>
+        <Link to="/portfolio" className="btn btn-glass-dark">{x.portfolio}</Link>
       </div>
     </section>
   );
