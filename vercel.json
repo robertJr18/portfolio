@@ -1,7 +1,9 @@
 {
+  "crons": [{ "path": "/api/latido", "schedule": "0 12 * * *" }],
   "rewrites": [
     { "source": "/solicitar", "destination": "/index.html" },
-    { "source": "/portafolio", "destination": "/portafolio/index.html" },
+    { "source": "/portfolio", "destination": "/portfolio/index.html" },
+    { "source": "/privacidad", "destination": "/index.html" },
     { "source": "/panel", "destination": "/index.html" }
   ]
 }
