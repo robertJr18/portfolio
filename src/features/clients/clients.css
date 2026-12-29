@@ -1,0 +1,4 @@
+.clients-track { display: flex; width: max-content; animation: clients-move 45s linear infinite; }
+.clients-track:hover { animation-play-state: paused; }
+@keyframes clients-move { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .clients-track { animation: none; } }
