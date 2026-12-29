@@ -1,0 +1,15 @@
+/* Al enviar, el personaje saluda apoyado en el borde de la tarjeta. */
+.request-avatar { display: flex; justify-content: center; font-size: 2.6rem; }
+@media (min-width: 640px) { .request-avatar { font-size: 3.2rem; } }
+.request-avatar .avatar { margin: 0; }
+.request-avatar .avatar[data-hat="true"] { margin-top: 0.7em; }
+
+.request-card { @apply rounded-3xl bg-ink p-6 text-white sm:p-9 md:p-12; }
+.request-option {
+  @apply flex min-h-[4.25rem] w-full items-center justify-between gap-4 rounded-xl border-2 border-white/30 px-5 py-3 text-left text-lg font-semibold leading-snug transition-colors;
+}
+.request-option[aria-pressed="true"] { @apply border-gold bg-gold text-ink; }
+.request-input { @apply mt-2 block min-h-12 w-full rounded-lg border-2 border-white/40 bg-transparent px-4 text-base text-white focus:border-gold focus:outline-none; }
+.request-input::placeholder { @apply text-white/65; }
+.request-input[aria-invalid="true"] { @apply border-gold; }
+@media (hover: hover) { .request-option:hover { @apply border-gold; } }
