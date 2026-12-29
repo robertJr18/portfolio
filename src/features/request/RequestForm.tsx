@@ -14,7 +14,7 @@ import { OptionStep } from "./OptionStep";
 
 type Status = "asking" | "sending" | "sent" | "manual" | "failed";
 
-const emptyContact: Contact = { name: "", email: "", whatsapp: "", details: "" };
+const emptyContact: Contact = { name: "", email: "", country: "CO", whatsapp: "", details: "", accepted: false };
 
 /**
  * Encuesta por pasos. El paso va en la URL (?paso=2) para que el botón "atrás" del celular
@@ -122,12 +122,9 @@ export const RequestForm = () => {
         )}
       </div>
 
-      {asking && (
-        <p className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-muted-foreground">
-          {profile.whatsapp && (
-            <a href={whatsappUrl(profile.whatsapp, `${t.brief.hello}. ${t.brief.subject}.`)} target="_blank" rel="noopener noreferrer" className="link py-1">{r.chat}</a>
-          )}
-          <Link to="/portafolio" className="link py-1">{r.hiring}</Link>
+      {asking && profile.whatsapp && (
+        <p className="mt-6 text-muted-foreground">
+          <a href={whatsappUrl(profile.whatsapp, `${t.brief.hello}. ${t.brief.subject}.`)} target="_blank" rel="noopener noreferrer" className="link py-1">{r.chat}</a>
         </p>
       )}
     </>
