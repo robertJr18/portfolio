@@ -16,6 +16,8 @@
 }
 /* En el celular, el gorrito baja un poco al personaje para no quedar bajo la barra. */
 @media (max-width: 1023px) { .hero-title .avatar[data-hat="true"] { margin-top: 0.75em; } }
+/* Sin cursor no mira a quien visita: descansa la vista arriba, hacia el logo. */
+@media (hover: none) { .avatar { --gx: -0.85; --gy: -0.8; } }
 .avatar svg { display: block; width: 100%; overflow: visible; }
 
 .av-hat-text { font-family: "Anybody Variable", "Arial Black", sans-serif; font-weight: 850; }

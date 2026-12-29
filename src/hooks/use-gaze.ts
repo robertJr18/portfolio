@@ -2,6 +2,7 @@ import { useEffect, type RefObject } from "react";
 
 /**
  * Escribe en el elemento --gx y --gy (de -1 a 1): hacia dónde está el cursor.
+ * Solo con ratón: al tocar la pantalla no hay nada que seguir, y mirar el dedo incomoda.
  * Va directo a CSS para no provocar renders de React.
  */
 export const useGaze = (ref: RefObject<HTMLElement>, enabled = true) => {
@@ -25,6 +26,7 @@ export const useGaze = (ref: RefObject<HTMLElement>, enabled = true) => {
     };
 
     const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
       x = e.clientX;
       y = e.clientY;
       if (!frame) frame = requestAnimationFrame(update);
