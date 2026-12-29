@@ -1,0 +1,110 @@
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import App from "./App";
+
+beforeEach(() => {
+  window.scrollTo = vi.fn();
+  localStorage.clear();
+  sessionStorage.clear();
+  window.history.pushState({}, "", "/");
+});
+
+it("lleva a la encuesta lo pedido en servicios y arma el resumen", () => {
+  render(<App />);
+  fireEvent.click(screen.getByRole("link", { name: "Pedir esto: Quiero dejar el Excel" }));
+  expect(window.location.pathname).toBe("/solicitar");
+  const tap = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+  tap("En Excel o Google Sheets");
+  tap("Lo antes posible");
+  tap("Enviar solicitud");
+  expect(screen.getByText("Escribe tu nombre.")).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText("Tu nombre"), { target: { value: "Ana" } });
+  expect(screen.getByText("Escribe un correo válido.")).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText("Correo"), { target: { value: "ana@correo.co" } });
+  fireEvent.change(screen.getByLabelText("WhatsApp (opcional)"), { target: { value: "12" } });
+  tap("Enviar solicitud");
+  expect(screen.getByText("Escribe un número válido o déjalo vacío.")).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText("WhatsApp (opcional)"), { target: { value: "" } });
+  tap("Enviar solicitud");
+  expect(screen.getByRole("heading", { name: "Tu solicitud está lista" })).toBeInTheDocument();
+  expect(screen.getByText(/Hoy la lleva en: En Excel o Google Sheets/)).toHaveTextContent("Tu nombre: Ana");
+});
+
+it("conserva las respuestas al recargar y no deja saltarse preguntas", () => {
+  window.history.pushState({}, "", "/solicitar?paso=4");
+  const { unmount } = render(<App />);
+  const question = () => screen.getByRole("heading", { level: 2 }).textContent;
+  expect(question()).toBe("¿Qué necesitas?");
+  fireEvent.click(screen.getByRole("button", { name: "Que cuides mi web" }));
+  expect(question()).toBe("¿Qué pasa con tu web?");
+  unmount();
+  render(<App />);
+  expect(question()).toBe("¿Qué pasa con tu web?");
+});
+
+it("cambia de idioma y lo recuerda", () => {
+  const { unmount } = render(<App />);
+  fireEvent.click(screen.getByRole("button", { name: "Switch to English" }));
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("What do you want to build?");
+  expect(document.documentElement.lang).toBe("en");
+  unmount();
+  render(<App />);
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("What do you want to build?");
+});
+
+it("el portafolio ofrece el CV y no enlaza a los servicios", () => {
+  window.history.pushState({}, "", "/portafolio");
+  const { container } = render(<App />);
+  expect(screen.getAllByRole("link", { name: /Pedir mi CV|Descargar CV/ }).length).toBeGreaterThan(1);
+  expect(container.querySelectorAll('a[href="/"], a[href^="/solicitar"], a[href^="/#"]')).toHaveLength(0);
+});
+
+it("enciende y suspende el portátil con su botón", () => {
+  render(<App />);
+  // La tapa y el botón encienden; el botón es el que tiene estado pulsado.
+  fireEvent.click(screen.getByRole("button", { name: "Encender el portátil", pressed: false }));
+  fireEvent.click(screen.getByRole("button", { name: "Suspender el portátil" }));
+  expect(screen.getByRole("button", { name: "Encender el portátil", pressed: false })).toBeInTheDocument();
+});
+
+it("el mensaje se arma con las opciones y no se puede escribir en él", () => {
+  render(<App />);
+  expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("radio", { name: "Cuidar mi web" }));
+  expect(screen.getByRole("link", { name: "Enviar por correo" })).toHaveAttribute("href", expect.stringContaining(encodeURIComponent("necesito mantenimiento")));
+});
+
+it("al volver de la encuesta deja la portada donde estaba", () => {
+  render(<App />);
+  Object.defineProperty(window, "scrollY", { value: 1200, configurable: true });
+  fireEvent.scroll(window);
+  fireEvent.click(screen.getAllByRole("link", { name: "Solicitar un servicio" })[0]);
+  expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 0, behavior: "instant" });
+  fireEvent.click(screen.getByRole("link", { name: "Volver al inicio" }));
+  expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 1200, behavior: "instant" });
+});
+
+it("muestra el escritorio, cambia el fondo con las flechas y no repite el aviso", () => {
+  vi.useFakeTimers();
+  const { container } = render(<App />);
+  const power = () => screen.getByRole("button", { name: /Encender|Suspender/, pressed: container.querySelector(".laptop")!.getAttribute("data-on") === "true" });
+  fireEvent.click(power());
+  act(() => vi.advanceTimersByTime(1500));
+  const sky = () => container.querySelector(".desktop-paper rect")!.getAttribute("fill");
+  const first = sky();
+  fireEvent.keyDown(window, { code: "ArrowRight" });
+  expect(sky()).not.toBe(first);
+  fireEvent.keyDown(window, { code: "ArrowLeft" });
+  expect(sky()).toBe(first);
+  fireEvent.click(power());
+  expect(container.querySelector(".laptop-hint")).toHaveAttribute("data-hidden", "true");
+  vi.useRealTimers();
+});
+
+it("el botón deslizante también funciona con un clic", () => {
+  vi.useFakeTimers();
+  render(<App />);
+  fireEvent.click(screen.getByRole("link", { name: "Cuéntame tu proyecto" }));
+  act(() => vi.advanceTimersByTime(400));
+  expect(window.location.pathname).toBe("/solicitar");
+  vi.useRealTimers();
+});
