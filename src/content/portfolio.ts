@@ -2,7 +2,7 @@ import logistics from "@/assets/images/logistics-routes.webp";
 import samarian from "@/assets/images/samarian-tour.webp";
 import { profile } from "./profile";
 
-/** Datos de /portafolio. Los textos están en src/i18n, con la misma clave. */
+/** Datos de /portfolio. Los textos están en src/i18n, con la misma clave. */
 export const jobs = [
   { id: "registry", stack: ["Python", "Flask", "SQLite", "pytest"], url: "https://projcits.pythonanywhere.com" },
   { id: "attendance", stack: ["Python", "Flask", "SQLite"], url: null },
