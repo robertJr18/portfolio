@@ -61,6 +61,13 @@
 .slide-hint svg:nth-child(3) { animation-delay: 0.36s; }
 @keyframes slide-hint { 25% { opacity: 1; } 60% { opacity: 0.25; } }
 
+/* Final: el botón se infla y, al reventar, recupera su tamaño */
+.slide { transition: scale 0.3s cubic-bezier(0.3, 1.8, 0.5, 1); }
+.slide[data-swell] { scale: 1.07; transition: scale 0.15s ease-in; }
+.slide[data-popped] { scale: 0.97; transition: scale 0.3s cubic-bezier(0.3, 1.8, 0.5, 1); }
+.slide[data-swell] .slide-knob i { opacity: 0; }
+.slide[data-popped] .slide-knob { visibility: hidden; }
+
 @media (max-width: 359px) { .slide { font-size: 1rem; } .slide-hint { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .slide-fill, .slide-knob { transition: none; }

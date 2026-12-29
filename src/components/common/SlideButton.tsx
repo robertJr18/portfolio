@@ -1,20 +1,25 @@
 import { useRef, type MouseEvent, type PointerEvent } from "react";
 import { ChevronRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { burst } from "@/lib/burst";
 import "./slide-button.css";
 
 /** Parte del recorrido que basta para darlo por deslizado. */
 const ENOUGH = 0.65;
 const FINISH_MS = 320;
+/** Lo que tarda la perilla en inflarse antes de reventar. */
+const SWELL_MS = 150;
 
 /**
  * Enlace que se activa deslizando de izquierda a derecha. Con un toque o con Enter
- * se desliza solo, así nadie se queda sin poder usarlo.
+ * se desliza solo, así nadie se queda sin poder usarlo. Al final la perilla revienta como una
+ * burbuja que crece y descubre la página siguiente.
  */
 export const SlideButton = ({ to, children }: { to: string; children: string }) => {
   const navigate = useNavigate();
   const ref = useRef<HTMLAnchorElement>(null);
   const drag = useRef({ active: false, start: 0, x: 0, moved: false });
+  const knob = useRef<HTMLSpanElement>(null);
   const busy = useRef(false);
 
   const place = (x: number) => ref.current?.style.setProperty("--x", `${x}px`);
@@ -24,8 +29,18 @@ export const SlideButton = ({ to, children }: { to: string; children: string }) 
   const finish = () => {
     if (busy.current) return;
     busy.current = true;
+    const wait = drag.current.x >= travel() ? 0 : FINISH_MS;
     place(travel());
-    window.setTimeout(() => navigate(to), FINISH_MS);
+    window.setTimeout(() => {
+      const el = ref.current;
+      if (!el) return;
+      el.dataset.swell = "true";
+      window.setTimeout(() => {
+        const box = knob.current?.getBoundingClientRect();
+        el.dataset.popped = "true";
+        burst((box?.left ?? 0) + (box?.width ?? 0) / 2, (box?.top ?? 0) + (box?.height ?? 0) / 2, () => navigate(to));
+      }, SWELL_MS);
+    }, wait);
   };
 
   const onDown = (e: PointerEvent<HTMLAnchorElement>) => {
@@ -80,7 +95,7 @@ export const SlideButton = ({ to, children }: { to: string; children: string }) 
       </span>
       {/* La misma etiqueta en negro sobre oro, recortada hasta donde llega la perilla */}
       <span className="slide-fill" aria-hidden><span className="slide-text">{children}</span></span>
-      <span className="slide-knob" aria-hidden><i /><i /><i /></span>
+      <span ref={knob} className="slide-knob" aria-hidden><i /><i /><i /></span>
     </a>
   );
 };
