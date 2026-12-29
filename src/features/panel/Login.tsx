@@ -21,7 +21,7 @@ export const Login = () => {
       <label className="mt-8 block font-bold">Correo<input name="email" type="email" autoComplete="username" required className="panel-input" /></label>
       <label className="mt-5 block font-bold">Contraseña<input name="password" type="password" autoComplete="current-password" required className="panel-input" /></label>
       <p role="alert" className="mt-3 min-h-6 font-semibold text-destructive">{error}</p>
-      <button type="submit" disabled={busy} className="btn btn-ink mt-2 w-full">{busy ? "Entrando…" : "Entrar"}</button>
+      <button type="submit" disabled={busy} className="panel-btn panel-btn-main mt-2 min-h-12 w-full">{busy ? "Entrando…" : "Entrar"}</button>
     </form>
   );
 };

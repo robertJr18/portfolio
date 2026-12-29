@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { LogOut, RefreshCw } from "lucide-react";
 import { es } from "@/i18n/es";
 import { statuses, type Changes, type ClientRequest, type PanelApi, type RequestStatus } from "./api";
 import { RequestDetail } from "./RequestDetail";
@@ -11,6 +12,7 @@ export const Inbox = ({ api, onExit }: { api: PanelApi; onExit?: () => void }) =
   const [filter, setFilter] = useState<RequestStatus | "all">("all");
   const [openId, setOpenId] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const load = useCallback(async () => {
     try {
@@ -29,6 +31,11 @@ export const Inbox = ({ api, onExit }: { api: PanelApi; onExit?: () => void }) =
     return () => document.removeEventListener("visibilitychange", onFocus);
   }, [load]);
 
+  const refresh = async () => {
+    setLoading(true);
+    await load();
+    setLoading(false);
+  };
   const change = async (id: string, changes: Changes) => {
     try {
       await api.update(id, changes);
@@ -59,22 +66,24 @@ export const Inbox = ({ api, onExit }: { api: PanelApi; onExit?: () => void }) =
     <div className="wrap pb-16">
       <header className="flex min-h-[5.5rem] flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4">
         <h1 className="display text-2xl">Solicitudes</h1>
-        <div className="flex items-center gap-6">
-          <button type="button" onClick={load} className="link py-2">Actualizar</button>
-          {onExit && <button type="button" onClick={onExit} className="link py-2">Salir</button>}
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={refresh} disabled={loading} className="panel-btn"><RefreshCw aria-hidden className={loading ? "motion-safe:animate-spin" : ""} />Actualizar</button>
+          {onExit && <button type="button" onClick={onExit} className="panel-btn"><LogOut aria-hidden />Salir</button>}
         </div>
       </header>
       {error && <p role="alert" className="mb-5 rounded-lg bg-destructive px-4 py-3 font-semibold text-white">{error}</p>}
 
       <div className="grid gap-x-12 lg:grid-cols-[24rem_minmax(0,1fr)]">
         <section aria-label="Lista" className={open ? "hidden lg:block" : ""}>
-          <select aria-label="Filtrar por estado" value={filter} onChange={(e) => setFilter(e.target.value as RequestStatus | "all")} className="panel-input mt-0">
-            <option value="all">Todas ({rows?.length ?? 0})</option>
-            {(Object.keys(statuses) as RequestStatus[]).map((id) => <option key={id} value={id}>{statuses[id]} ({count(id)})</option>)}
-          </select>
-          <ul className="mt-4 border-t border-border">
+          <div role="group" aria-label="Filtrar por estado" className="flex flex-wrap gap-1">
+            <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")} className="panel-tab">Todas <b>{rows?.length ?? 0}</b></button>
+            {(Object.keys(statuses) as RequestStatus[]).map((id) => (
+              <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)} className="panel-tab"><span className="panel-dot" data-status={id} />{statuses[id]} <b>{count(id)}</b></button>
+            ))}
+          </div>
+          <ul className="mt-4 space-y-1 border-t border-border pt-4">
             {shown.map((r) => (
-              <li key={r.id} className="border-b border-border">
+              <li key={r.id}>
                 <button type="button" onClick={() => setOpenId(r.id)} aria-current={r.id === openId || undefined} className="panel-row">
                   <span className="flex items-baseline justify-between gap-3">
                     <span className={`truncate text-lg ${r.status === "new" ? "font-bold" : ""}`}>{r.name}</span>
@@ -82,7 +91,7 @@ export const Inbox = ({ api, onExit }: { api: PanelApi; onExit?: () => void }) =
                   </span>
                   <span className="flex items-baseline justify-between gap-3">
                     <span className="truncate opacity-75">{needs[r.answers.need?.[0] ?? ""] ?? "Sin respuesta"}</span>
-                    <span className="shrink-0 text-sm font-semibold">{statuses[r.status]}</span>
+                    <span className="flex shrink-0 items-center gap-2 text-sm font-semibold"><span className="panel-dot" data-status={r.status} />{statuses[r.status]}</span>
                   </span>
                 </button>
               </li>

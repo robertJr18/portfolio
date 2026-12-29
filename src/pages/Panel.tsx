@@ -30,7 +30,7 @@ const Panel = () => {
     return (
       <main className="wrap max-w-2xl pt-[14vh]">
         <h1 className="display text-3xl">Falta conectar la base de datos</h1>
-        <p className="mt-4 text-lg">Los pasos están en el README, en la sección Panel de solicitudes.</p>
+        <p className="mt-4 text-lg">Pon la URL y la clave de Supabase en .env.local, como indica .env.example.</p>
       </main>
     );
   }

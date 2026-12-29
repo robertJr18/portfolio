@@ -14,6 +14,8 @@ export interface ClientRequest {
   answers: Answers;
   details: string | null;
   lang: string;
+  /** Versión de la política de datos que aceptó. */
+  policy: string;
   status: RequestStatus;
   notes: string;
 }
