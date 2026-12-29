@@ -1,0 +1,14 @@
+.showcase { @apply relative block overflow-hidden rounded-2xl text-white; }
+.showcase img { @apply h-full w-full object-cover; aspect-ratio: 16 / 10; filter: blur(3px); transform: scale(1.08); transition: filter 0.45s, transform 0.45s; }
+.showcase::after { content: ""; @apply absolute inset-0 bg-ink/65; transition: opacity 0.45s; }
+.showcase-body { @apply absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 px-5 text-center; }
+.showcase-lock { @apply relative grid h-14 w-14 place-items-center rounded-full text-white; }
+.showcase-lock svg { @apply h-6 w-6; grid-area: 1 / 1; transition: opacity 0.2s; }
+.showcase-lock svg + svg { opacity: 0; }
+.showcase-hint { @apply font-semibold underline decoration-white/60 decoration-2 underline-offset-4; }
+
+.showcase:hover img, .showcase:focus-visible img { filter: blur(0); transform: scale(1.03); }
+.showcase:hover::after, .showcase:focus-visible::after { opacity: 0.85; }
+.showcase:hover .showcase-lock svg, .showcase:focus-visible .showcase-lock svg { opacity: 0; }
+.showcase:hover .showcase-lock svg + svg, .showcase:focus-visible .showcase-lock svg + svg { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .showcase img, .showcase::after { transition: none; } }

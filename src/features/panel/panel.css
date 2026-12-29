@@ -1,0 +1,31 @@
+.panel-input { @apply mt-2 block min-h-12 w-full rounded-xl border border-input bg-white px-4 text-base font-normal text-ink focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink; }
+
+/* Botones: uno principal por zona, el resto en blanco con borde fino */
+.panel-btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-ink/20 bg-white px-4 font-semibold leading-tight text-ink transition-colors;
+}
+.panel-btn:hover { @apply border-ink bg-secondary; }
+.panel-btn svg { @apply h-[1.15rem] w-[1.15rem] shrink-0; }
+.panel-btn:disabled { @apply pointer-events-none border-ink/10 bg-secondary text-ink/55; }
+.panel-btn-main { @apply border-ink bg-ink text-white; }
+.panel-btn-main:hover { @apply border-emerald bg-emerald; }
+.panel-btn-danger { @apply text-destructive; }
+.panel-btn-danger:hover { @apply border-destructive bg-destructive text-white; }
+
+/* Filtros y estados: se ven todos y se cambia con un toque */
+.panel-tab { @apply inline-flex min-h-11 items-center gap-2 rounded-xl px-3.5 font-semibold transition-colors; }
+.panel-tab:hover { @apply bg-secondary; }
+.panel-tab[aria-pressed="true"] { @apply bg-ink text-white; }
+.panel-tab b { @apply font-semibold tabular-nums opacity-65; }
+.panel-states { @apply mt-2 grid grid-cols-2 gap-1 rounded-2xl bg-secondary p-1 sm:inline-grid sm:grid-cols-4; }
+.panel-states .panel-tab { @apply justify-center; }
+.panel-states .panel-tab:hover:not([aria-pressed="true"]) { @apply bg-white; }
+
+.panel-row { @apply block w-full rounded-xl px-3.5 py-3.5 text-left transition-colors hover:bg-secondary; }
+.panel-row[aria-current] { @apply bg-ink text-white; }
+
+.panel-dot { @apply inline-block h-2.5 w-2.5 shrink-0 rounded-full; }
+.panel-dot[data-status="new"] { @apply bg-gold; }
+.panel-dot[data-status="contacted"] { background: #5b8def; }
+.panel-dot[data-status="won"] { background: #13a071; }
+.panel-dot[data-status="closed"] { background: #9aa39e; }

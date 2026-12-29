@@ -34,3 +34,7 @@ Thumbs.db
 # Originals (copies live in public/)
 Profile.jpeg
 logoo.png
+
+# Solo en local: version anterior y archivos originales
+/v2/
+/design/originals/

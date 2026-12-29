@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Marca: blanco y negro como base; esmeralda y oro solo como acentos. */
+@layer base {
+  :root {
+    color-scheme: light;
+    --background: 0 0% 100%;
+    --foreground: 144 20% 5%;
+    --card: 0 0% 100%;
+    --card-foreground: 144 20% 5%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 144 20% 5%;
+    --primary: 163 100% 16%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 140 10% 96%;
+    --secondary-foreground: 144 20% 5%;
+    --muted: 140 10% 95%;
+    --muted-foreground: 150 6% 34%;
+    --accent: 140 10% 92%;
+    --accent-foreground: 144 20% 5%;
+    --destructive: 0 72% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 140 7% 82%;
+    --input: 140 7% 55%;
+    --ring: 163 100% 16%;
+    --radius: 0.75rem;
+  }
+
+  * { @apply border-border; }
+
+  html[data-smooth="true"] { scroll-behavior: smooth; }
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+
+  body { @apply bg-background font-sans text-base text-foreground antialiased; }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #f5be32;
+    color: #0a0f0c;
+  }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[82rem] px-6 md:px-10; }
+  .section { @apply py-20 md:py-28; }
+
+  .display {
+    font-family: "Anybody Variable", "Arial Black", sans-serif;
+    font-weight: 750;
+    font-stretch: 118%;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .heading { @apply display text-[clamp(2rem,4.4vw,3.75rem)] leading-[1.02]; }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg border-2 border-transparent px-5 py-2.5 font-bold leading-tight transition-colors duration-200;
+  }
+  .btn-sm { @apply min-h-11 px-4 py-2 text-[0.95rem]; }
+  .btn-gold { @apply bg-gold text-ink hover:bg-white; }
+  .btn-emerald { @apply bg-emerald text-white hover:bg-ink; }
+  .btn-ink { @apply bg-ink text-white hover:bg-emerald; }
+  .btn-outline { @apply border-current hover:bg-white hover:text-ink; }
+  .btn-outline-ink { @apply border-ink text-ink hover:bg-ink hover:text-white; }
+  .btn-outline-white { @apply border-white text-white hover:bg-white hover:text-ink; }
+
+  .link { @apply underline decoration-2 underline-offset-4 transition-colors hover:decoration-gold; }
+  .footer-link { @apply inline-block py-1.5 text-left underline-offset-4 hover:text-ink hover:underline hover:decoration-gold hover:decoration-[3px]; }
+  /* Nombre gigante que se hunde en el borde de la página */
+  .footer-name { @apply mt-6 select-none whitespace-nowrap text-center uppercase; font-size: 8.9vw; line-height: 0.8; margin-bottom: -0.12em; }
+
+  /* Índice lateral del celular: cabe en el margen, sin pisar el contenido */
+  .rail {
+    @apply fixed right-px top-1/2 z-40 w-[22px] rounded-full opacity-0 lg:hidden;
+    visibility: hidden;
+    transform: translate(100%, -50%);
+    transition: transform 0.3s, opacity 0.3s, visibility 0.3s;
+  }
+  .rail[data-visible="true"] { opacity: 1; visibility: visible; transform: translate(0, -50%); }
+  @media (max-width: 1023px) { main section:not(#top) .wrap { padding-right: 2rem; } }
+  .rail-pill { @apply absolute inset-x-0 top-0 rounded-full bg-ink; transition: transform 0.3s, height 0.3s; }
+  .rail button { @apply relative grid w-full place-items-center overflow-hidden rounded-full; transition: height 0.3s; }
+  .rail button::before { content: ""; @apply absolute h-1.5 w-1.5 rounded-full bg-ink/45; transition: opacity 0.2s; }
+  .rail-label { @apply absolute whitespace-nowrap text-xs font-bold leading-none text-white opacity-0; writing-mode: vertical-rl; transition: opacity 0.2s; }
+  .rail button[aria-current]::before { opacity: 0; }
+  .rail button[aria-current] .rail-label { opacity: 1; transition-delay: 0.1s; }
+  @media (max-height: 420px) { .rail { display: none; } }
+
+  /* Botón de la barra: redondo como el menú, en oro para que sea lo único que destaca */
+  .nav-cta { @apply inline-flex min-h-11 items-center gap-2 rounded-full bg-gold px-5 py-2 font-bold leading-tight text-ink transition-colors duration-200 hover:bg-ink hover:text-white; box-shadow: var(--rim); }
+
+  /* Vidrio líquido: deja ver lo que pasa por detrás, con brillo en el borde */
+  .glass, .glass-dark { --rim: inset 0 1px 0.5px rgb(255 255 255 / 0.95), inset 0 0 0 1px rgb(255 255 255 / 0.4), inset 0 -5px 9px rgb(255 255 255 / 0.25); }
+  .nav-cta, .glass-pill { --rim: inset 0 1px 1px rgb(255 255 255 / 0.65), inset 0 -4px 8px rgb(255 255 255 / 0.2); }
+  .glass-pill { box-shadow: var(--rim); }
+  .glass {
+    background: linear-gradient(rgb(255 255 255 / 0.6), rgb(232 238 234 / 0.4));
+    backdrop-filter: blur(12px) saturate(1.8);
+    box-shadow: var(--rim), 0 0 0 1px rgb(10 15 12 / 0.1), 0 6px 18px rgb(10 15 12 / 0.1);
+  }
+  .glass-dark {
+    --rim: inset 0 1px 0.5px rgb(255 255 255 / 0.75), inset 0 0 0 1px rgb(255 255 255 / 0.22), inset 0 -5px 10px rgb(255 255 255 / 0.12);
+    background: linear-gradient(rgb(255 255 255 / 0.24), rgb(255 255 255 / 0.08));
+    backdrop-filter: blur(10px) saturate(1.6);
+    box-shadow: var(--rim), 0 6px 18px rgb(0 0 0 / 0.25);
+  }
+  .btn-glass { @apply glass rounded-full px-6 text-ink; transition: background-color 0.2s, color 0.2s; }
+  .btn-glass:hover { @apply bg-ink text-white; background-image: none; }
+  .btn-glass-dark { @apply glass-dark rounded-full px-6 text-white; }
+  .btn-glass-dark:hover { @apply bg-white text-ink; background-image: none; }
+
+  /* El vidrio va en ::before para que la pastilla del menú también tenga el suyo */
+  .topbar::before {
+    content: "";
+    @apply pointer-events-none absolute inset-0 -z-10 opacity-0;
+    background: rgb(255 255 255 / 0.68);
+    backdrop-filter: blur(18px) saturate(1.8);
+    box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.6), 0 1px 0 rgb(10 15 12 / 0.1);
+    transition: opacity 0.3s;
+  }
+  .topbar[data-glass="true"]::before { opacity: 1; }
+  .section-link:not([aria-current]):hover { background: rgb(128 140 134 / 0.25); }
+  .section-link[aria-current] { color: #fff; }
+  .topbar { color: #0a0f0c; transition: color 0.3s; }
+
+  /* Sobre fondo negro el vidrio se oscurece y la pastilla activa pasa a blanco */
+  .topbar[data-dark="true"] { --logo-bg: #0a0f0c; --logo-g: #f5be32; color: #fff; }
+  .topbar[data-dark="true"]::before { background: rgb(10 15 12 / 0.6); box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.16); }
+  .topbar[data-dark="true"] .glass, .rail[data-dark="true"] {
+    --rim: inset 0 1px 0.5px rgb(255 255 255 / 0.7), inset 0 0 0 1px rgb(255 255 255 / 0.2), inset 0 -5px 10px rgb(255 255 255 / 0.1);
+    background: linear-gradient(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.07));
+  }
+  .topbar[data-dark="true"] .glass-pill, .rail[data-dark="true"] .rail-pill { background: #fff; }
+  .topbar[data-dark="true"] .section-link[aria-current], .rail[data-dark="true"] .rail-label { color: #0a0f0c; }
+  .topbar[data-dark="true"] .nav-cta:hover { background: #fff; color: #0a0f0c; }
+  .rail[data-dark="true"] button::before { background: rgb(255 255 255 / 0.7); }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass, .topbar::before { background: #fff; }
+    .glass-dark, .topbar[data-dark="true"] .glass, .rail[data-dark="true"] { background: #2a302d; }
+    .topbar[data-dark="true"]::before { background: #0a0f0c; }
+  }
+
+  /* Titular a todo el ancho: --fit lo calcula FitLines */
+  .fit-lines { container-type: inline-size; }
+  .fit-lines span { display: block; width: fit-content; white-space: nowrap; font-size: calc(var(--fit, 9) * 1cqw); line-height: 0.98; }
+
+  /* Botón final de solicitar */
+  .request-button {
+    @apply relative inline-grid min-h-[4.75rem] place-items-center overflow-hidden rounded-full px-10 text-center text-xl text-white md:px-14 md:text-2xl;
+    transition: transform 0.2s;
+  }
+  .request-button::before {
+    content: "";
+    @apply absolute inset-0;
+    background: radial-gradient(circle 9rem at var(--mx, 50%) var(--my, 130%), rgb(245 190 50 / 0.9), transparent);
+    opacity: 0.45;
+    transition: opacity 0.3s;
+  }
+  .request-button:hover::before { opacity: 1; }
+  .request-button:active { transform: scale(0.98); }
+  .request-button span { position: relative; }
+
+  .icon-btn { @apply inline-flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-ink/10; }
+
+  .chip {
+    @apply inline-flex min-h-11 cursor-pointer select-none items-center rounded-full border-2 px-5 py-2 font-semibold transition-colors duration-150;
+  }
+  .chip-on-dark { @apply border-white/45 text-white hover:border-gold; }
+  .chip-on-dark[aria-pressed="true"],
+  .chip-on-dark:has(input:checked) { @apply border-gold bg-gold text-ink; }
+  .chip:has(input:focus-visible) {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+
+  .service-row { @apply transition-colors duration-300; }
+  .service-row[data-active="true"] { @apply bg-ink text-white; }
+  .service-row[data-active="true"] .service-check { @apply text-gold; }
+  .service-check { @apply text-primary; }
+
+  .skip-link {
+    @apply fixed left-4 top-4 z-[60] -translate-y-24 rounded-lg bg-gold px-4 py-3 font-bold text-ink focus:translate-y-0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-smooth="true"] { scroll-behavior: auto; }
+  .rail, .rail * { transition: none; }
+}

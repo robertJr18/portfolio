@@ -1,26 +1,36 @@
-import Navbar from "@/components/Navbar";
-import HeroSection from "@/components/HeroSection";
-import ExperienceSection from "@/components/ExperienceSection";
-import ProjectsSection from "@/components/ProjectsSection";
-import TechStackSection from "@/components/TechStackSection";
-import AboutSection from "@/components/AboutSection";
-import ContactSection from "@/components/ContactSection";
-import CommandPalette from "@/components/CommandPalette";
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
+import { SectionLink } from "@/components/layout/SectionLink";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { AboutSection } from "@/features/about/AboutSection";
+import { ClientsBar } from "@/features/clients/ClientsBar";
+import { CompareSection } from "@/features/compare/CompareSection";
+import { ContactSection } from "@/features/contact/ContactSection";
+import { ExperienceSection } from "@/features/experience/ExperienceSection";
+import { HeroSection } from "@/features/hero/HeroSection";
+import { ServicesSection } from "@/features/services/ServicesSection";
+import { WorkSection } from "@/features/work/WorkSection";
 
-const Index = () => (
-  <div className="min-h-screen bg-background">
-    <CommandPalette />
-    <Navbar />
-    <HeroSection />
-    <ExperienceSection />
-    <ProjectsSection />
-    <TechStackSection />
-    <AboutSection />
-    <ContactSection />
-    <footer className="py-8 text-center text-sm text-muted-foreground border-t border-border">
-      © {new Date().getFullYear()} Robert González
-    </footer>
-  </div>
-);
+const Index = () => {
+  const { t } = useLanguage();
+
+  return (
+    <>
+      <SectionLink to="main" className="skip-link">{t.nav.skip}</SectionLink>
+      <Navbar />
+      <main id="main">
+        <HeroSection />
+        <ClientsBar />
+        <ServicesSection />
+        <WorkSection />
+        <CompareSection />
+        <ExperienceSection />
+        <AboutSection />
+        <ContactSection />
+      </main>
+      <Footer />
+    </>
+  );
+};
 
 export default Index;

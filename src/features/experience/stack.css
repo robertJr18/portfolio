@@ -1,0 +1,29 @@
+/* Cada una de las cuatro áreas ocupa un tramo de desplazamiento con la pantalla fija. */
+.stack-track { height: calc(100svh + 4 * 50svh); }
+.stack-stage { @apply sticky top-0 flex h-[100svh] items-center pt-[4.5rem]; }
+
+.stack-tabs { @apply flex flex-wrap gap-2; }
+.stack-tab { @apply min-h-11 rounded-full px-5 font-semibold transition-colors; }
+.stack-tab:hover { @apply bg-white/20; }
+.stack-tab[aria-current] { @apply bg-white text-ink; background-image: none; }
+
+/* Las cuatro listas corren seguidas, como un solo texto */
+.stack-words { @apply mt-8 flex flex-wrap gap-x-[0.7em] gap-y-[0.18em]; font-size: clamp(1.6rem, 4.3vw, 3.5rem); line-height: 1.12; }
+.stack-group, .stack-group ul { display: contents; }
+.stack-name { @apply sr-only; }
+.stack-group li { transition: opacity 0.4s; }
+.stack-group[data-off="true"] li { opacity: 0.22; }
+
+/* Celular: cuatro bloques con su título, sin fijar ni apagar nada */
+@media (max-width: 767px), (max-height: 480px) {
+  .stack-track { height: auto; }
+  .stack-stage { @apply static block h-auto pb-16 pt-20; }
+  .stack-tabs { display: none; }
+  .stack-words { @apply mt-10 block space-y-10; font-size: min(8vw, 2.25rem); }
+  .stack-group { @apply block border-t border-white/20 pt-5; }
+  .stack-name { @apply not-sr-only mb-3 font-sans text-lg font-semibold text-gold; letter-spacing: 0; }
+  .stack-group ul { @apply flex flex-wrap gap-x-[0.6em] gap-y-[0.2em]; transition: opacity 0.6s, transform 0.6s; }
+  .stack-group[data-seen="false"] ul { opacity: 0; transform: translateY(1.2rem); }
+  .stack-group[data-off="true"] li { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .stack-group ul { transition: none; } }

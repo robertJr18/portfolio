@@ -1,0 +1,47 @@
+/* Todo en em: el personaje crece con el titular y no se despega de las letras. */
+.hero-title { font-size: calc(min(8.6vw, 4.2rem) * var(--fit, 0.92)); white-space: nowrap; }
+/* Las líneas en inglés son más largas */
+:lang(en) .hero-title { --fit: 0.88; }
+@media (min-width: 1024px) { .hero-title { font-size: calc(clamp(2.4rem, min(4.5vw, 7.4svh), 4.2rem) * var(--fit, 0.92)); } }
+
+.avatar {
+  --gx: 0;
+  --gy: 0;
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 4.7em;
+  margin: 0 0 -0.07em 4em;
+  font-size: inherit;
+}
+/* En el celular, el gorrito baja un poco al personaje para no quedar bajo la barra. */
+@media (max-width: 1023px) { .hero-title .avatar[data-hat="true"] { margin-top: 0.75em; } }
+/* Sin cursor no mira a quien visita: descansa la vista arriba, hacia el logo. */
+@media (hover: none) { .avatar { --gx: -0.85; --gy: -0.8; } }
+.avatar svg { display: block; width: 100%; overflow: visible; }
+
+.av-hat-text { font-family: "Anybody Variable", "Arial Black", sans-serif; font-weight: 850; }
+
+/* Movimientos cortos: la cabeza se inclina hacia el cursor y los ojos lo siguen. */
+.av-head {
+  transform-origin: 470px 780px;
+  transform: translate(calc(var(--gx) * 2.5px), calc(var(--gy) * 2px)) rotate(calc(var(--gx) * 2deg));
+}
+.av-pupils { transform: translate(calc(var(--gx) * 7px), calc(var(--gy) * 3.5px)); }
+.av-head, .av-pupils { transition: transform 0.12s ease-out; }
+
+.av-blink { opacity: 0; animation: av-blink 4.6s step-end infinite; }
+@keyframes av-blink { 0%, 97.5%, 100% { opacity: 0; } 95% { opacity: 1; } }
+
+/* Saluda al llegar y cada cierto tiempo. Un clic lo repite. */
+.av-wave { transform-origin: 188px 1126px; animation: av-wave 12s ease-in-out infinite; }
+@keyframes av-wave {
+  0%, 17%, 100% { transform: rotate(0); }
+  2.5%, 7.5%, 12.5% { transform: rotate(11deg); }
+  5%, 10%, 15% { transform: rotate(1deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-blink, .av-wave { animation: none; }
+  .av-head, .av-pupils { transition: none; }
+}

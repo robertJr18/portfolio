@@ -1,22 +1,24 @@
-# Robert González — Portfolio
+# Robert González | Portfolio
 
-Personal portfolio built with React, TypeScript, Vite, and Tailwind CSS.
+Mi página personal, en español e inglés. Presenta los servicios que ofrezco, algunos de mis trabajos y mi experiencia como desarrollador.
 
-**Live:** [robertgonzalez.lat](https://www.robertgonzalez.lat)
+**En línea:** [robertgonzalez.lat](https://www.robertgonzalez.lat)
 
-## Stack
+- `/`: servicios, trabajos y contacto.
+- `/portfolio`: experiencia, proyectos y CV.
 
-- React 18 + TypeScript
-- Vite
-- Tailwind CSS
-- shadcn/ui
-- Framer Motion
+## Tecnologías
 
-## Running locally
+- **React y TypeScript** para la interfaz.
+- **Tailwind CSS** para los estilos.
+- **Vite** para el desarrollo y la compilación.
+- **Supabase** como base de datos.
+- **Vitest** para las pruebas.
+- **Vercel** para la publicación.
+
+## Ejecutar en local
 
 ```bash
 npm install
 npm run dev
 ```
-
-Opens on `http://localhost:8080`.

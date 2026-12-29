@@ -1,0 +1,176 @@
+.laptop-wrap { container-type: inline-size; }
+
+.laptop {
+  --gx: 0;
+  --gy: 0;
+  --tx: 0;
+  --ty: 0;
+  position: relative;
+  width: 100%;
+  perspective: 1500px;
+  perspective-origin: 50% 20%;
+  container-type: inline-size;
+}
+
+/* En el celular, todo el portátil gira sobre la bisagra al inclinar el teléfono. */
+.laptop-body {
+  position: relative;
+  padding-bottom: 34%;
+  transform-style: preserve-3d;
+  transform-origin: 50% calc(100% - 34cqw);
+  transform: rotateX(calc(var(--ty) * 8deg)) rotateY(calc(var(--tx) * -13deg));
+}
+
+.laptop-lid {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 84%;
+  margin-inline: auto;
+  padding: 2.4cqw 2.4cqw 3.4cqw;
+  border-radius: 3.4cqw 3.4cqw 0.8cqw 0.8cqw;
+  background: #0a0f0c;
+  box-shadow: inset 0 0 0 0.35cqw #3a433e;
+  transform-origin: 50% 100%;
+  transform: rotateX(-52deg);
+  transition: transform 0.85s cubic-bezier(0.2, 1.25, 0.4, 1);
+}
+.laptop[data-on="true"] .laptop-lid {
+  transform: rotateX(calc(4deg - var(--gy) * 3deg)) rotateY(calc(var(--gx) * 4deg));
+}
+
+.laptop-screen {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 1.6cqw;
+  background: #151b18;
+  transition: background-color 0.4s;
+}
+.laptop[data-on="true"] .laptop-screen { background: #fbfdf9; transition-delay: 0.25s; }
+.laptop[data-on="true"] .laptop-screen[data-boot="true"] { background: #0a0f0c; }
+.laptop-logo { --logo-bg: #0a0f0c; --logo-g: #f5be32; width: 24%; color: #fff; animation: boot 0.5s 0.45s both; }
+@keyframes boot { from { opacity: 0; transform: scale(0.8); } }
+
+/* Base y teclado */
+.laptop-deck {
+  position: absolute;
+  top: calc(100% - 34cqw);
+  left: 8%;
+  width: 84%;
+  height: 54cqw;
+  padding: 1.6cqw 2.6cqw;
+  border-radius: 0.6cqw 0.6cqw 3cqw 3cqw;
+  background: linear-gradient(#b4bcb7, #d9dfdb 22%, #e3e8e5);
+  box-shadow: 0 1.4cqw 0 #8b958f;
+  transform-origin: 50% 0;
+  transform: rotateX(54deg);
+}
+.laptop-top { display: flex; align-items: center; justify-content: space-between; height: 5.4cqw; margin-bottom: 1cqw; }
+.laptop-speaker { width: 58%; height: 1.8cqw; background: radial-gradient(circle, #7d8781 0.28cqw, transparent 0.32cqw) 0 0 / 1cqw 0.9cqw; }
+.laptop-press { display: flex; align-items: center; margin-left: auto; margin-right: 1.4cqw; color: #0a0f0c; font-size: 2.7cqw; font-weight: 700; line-height: 1; transition: opacity 0.3s; }
+.laptop-press svg { width: 3cqw; height: 3cqw; animation: nudge 1.2s ease-in-out infinite; }
+.laptop[data-on="true"] .laptop-press { opacity: 0; }
+@keyframes nudge { 50% { transform: translateX(0.8cqw); } }
+.laptop-power {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 11cqw;
+  height: 5.4cqw;
+  border-radius: 1cqw;
+  background: #0a0f0c;
+  color: #fff;
+  animation: standby 2.4s ease-in-out infinite;
+}
+.laptop-power svg { width: 3.8cqw; height: 3.8cqw; }
+.laptop-power:hover { background: #00513a; }
+.laptop[data-on="true"] .laptop-power { color: #f5be32; animation: none; }
+/* Área de toque cómoda aunque el botón se vea inclinado y pequeño */
+.laptop-power::after { content: ""; position: absolute; inset: -1.6cqw -2.6cqw -1cqw; min-height: 40px; }
+@keyframes standby { 50% { box-shadow: 0 0 0 0.8cqw rgb(0 81 58 / 0.4); } }
+
+.laptop-keys { --row: 6cqw; display: block; }
+.laptop-row { display: flex; height: var(--row); }
+.laptop-slot { position: relative; display: block; padding: 0.35cqw; }
+.laptop-key {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border-radius: 0.8cqw;
+  background: #161c19;
+  color: #8d9891;
+  font: 600 2.6cqw/1 "Schibsted Grotesk Variable", system-ui, sans-serif;
+  user-select: none;
+  transition: background-color 1.6s ease-out, color 1.6s ease-out;
+}
+.laptop-key[data-small] { font-size: 1.6cqw; }
+.laptop-key:has(.laptop-key-top) { align-items: end; padding-bottom: 0.45cqw; font-size: 2.1cqw; }
+.laptop-key-top { position: absolute; top: 0.4cqw; font-size: 1.5cqw; opacity: 0.8; }
+/* Enter ocupa dos filas, más ancho arriba que abajo */
+.laptop-key[data-shape="enter"] {
+  z-index: 1;
+  height: calc(var(--row) * 2 - 0.7cqw);
+  padding-left: 22%;
+  font-size: 1.45cqw !important;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 20% 100%, 20% 44%, 0 44%);
+}
+.laptop-updown { display: flex; flex-direction: column; gap: 0.3cqw; }
+.laptop-updown .laptop-key { flex: 1; height: auto; min-height: 0; border-radius: 0.6cqw; font-size: 1.9cqw; }
+.laptop[data-on="true"] .laptop-key { color: #fff; }
+.laptop[data-on="true"] [data-code^="Arrow"] { color: #f5be32; cursor: pointer; }
+/* Se enciende al instante y se apaga despacio: el cursor deja un rastro. */
+.laptop[data-on="true"] .laptop-key:hover, .laptop[data-on="true"] .laptop-key[data-lit] {
+  background: #f5be32;
+  color: #0a0f0c;
+  transition-duration: 0s;
+}
+.laptop-pad {
+  display: block;
+  width: 34%;
+  height: 9.5cqw;
+  margin: 1.4cqw auto 0;
+  border-radius: 1.2cqw;
+  background: #cbd3ce;
+  box-shadow: inset 0 0 0 0.2cqw #aab4ae;
+}
+/* Bocadillo sobre la pantalla: baja con ella cuando está dormido. */
+.laptop-hint {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto 1.4rem;
+  padding: 0.55rem 1rem;
+  border-radius: 0.75rem;
+  background: #0a0f0c;
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transform: translateY(21cqw);
+}
+.laptop-hint { transition: opacity 0.25s; }
+.laptop-hint[data-hidden="true"] { opacity: 0; }
+.laptop-hint::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 50%;
+  border: 0.55rem solid transparent;
+  border-top-color: #0a0f0c;
+  border-bottom: 0;
+  transform: translateX(-50%);
+}
+
+/* Escritorio */
+.desktop { display: block; width: 100%; animation: desktop-in 0.5s both; }
+.desktop-paper { animation: desktop-in 0.5s both; }
+@keyframes desktop-in { from { opacity: 0; } }
+.desktop-clock { font: 600 10px "Schibsted Grotesk Variable", sans-serif; fill: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .laptop *, .laptop-lid { animation: none !important; transition: none !important; }
+  .laptop[data-on="true"] .laptop-lid { transform: rotateX(4deg); }
+  .laptop-hint { transition: none; }
+}
